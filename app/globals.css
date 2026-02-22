@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --product-gradient: linear-gradient(135deg, #ffb74d 0%, #ffa726 100%);
+  --product-color: #ffb74d;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--product-gradient);
+  font-family: "Outfit", sans-serif;
+  overflow-x: clip;
+  transition: background 0.8s ease;
+  min-height: 100svh;
+  -ms-overflow-style: none;
+  overscroll-behavior: none;
+}
+
+/* Custom Selection */
+::selection {
+  background-color: #FF7043;
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background-color: #FF7043;
+  color: #ffffff;
+}
+
+/* Scrollbar Hiding - Webkit */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+/* Smooth transitions for gradient background */
+.gradient-transition {
+  transition: background 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Text overlay animations */
+.text-overlay {
+  will-change: opacity, transform;
+}
+
+/* iOS safe area bottom padding utility */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Touch-friendly: larger tap targets on interactive elements only */
+@media (pointer: coarse) {
+  button:not(.no-min-size),
+  a:not(.no-min-size),
+  [role="button"]:not(.no-min-size) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Disable cursor-none on touch devices */
+@media (pointer: coarse) {
+  html, body, * {
+    cursor: auto !important;
+  }
+}
+
+/* Hide scrollbars on horizontal scroll containers */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Prevent iOS from auto-zooming into focused inputs (must be >= 16px) */
+@media (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Prevent pull-to-refresh on mobile Chrome/Safari */
+@media (max-width: 768px) {
+  html {
+    overscroll-behavior-y: none;
+  }
+  body {
+    overscroll-behavior-y: none;
+  }
+}
+
+/* Ensure canvas/images never overflow horizontally */
+img, canvas, video {
+  max-width: 100%;
+}
