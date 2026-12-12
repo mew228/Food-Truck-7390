@@ -30,5 +30,3 @@ In this repository, you'll find everything nicely organized at the root:
 npm install
 npm run dev
 ```
-
-Open [https://foodtruck-iota.vercel.app](https://foodtruck-iota.vercel.app) to view it in the browser.
